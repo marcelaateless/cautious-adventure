@@ -1,23 +1,109 @@
-import logo from './logo.svg';
-import './App.css';
+import React from "react";
+import { useForm } from "react-hook-form";
+
+import Icon from "./assets/images/icon.jpg";
+
+import"./App.css";
+import Header from "./components/header";
+
+import Footer from "./components/footer"
 
 function App() {
+  const{register, setValue, setFocus} = useForm();
+
+  function checkCep(e) {
+    const cep = e.target.value.replace(/\D/g,'');
+
+    if (cep.lenght !== 8)
+      return
+    fetch('https://viacep.com.br/ws/01001000/json/')
+    .then((response) =>response.json())
+    .then((data) => {
+      setValue('address',data.logradouro);
+      setValue('neighborhood',data.bairro);
+      setValue('city', data.localidade);
+      setValue('state', data.uf);
+      if (data.logradouro){
+        setFocus('number')
+      } else{
+        setFocus('address')
+      }
+
+    })
+  
+  }
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="container">
+      <Header/>
+
+      <main className="main">
+        <form className="form">
+          <div className="icon">
+            <img src={Icon} alt="Icon" width="30%"/>
+          </div>
+
+          <div className="field">
+            <span>CEP</span>
+            <input 
+              maxLength={8}
+              type="text"
+              placeholder="Digite o CEP"
+              className="input"
+              {...register('cep')}
+              onBlur={checkCep}
+
+            />
+          </div>
+
+          <div className="field">
+            <span>Rua</span>
+            <input 
+              type="text"
+              className="input"
+              {...register('address')}
+            />
+          </div>
+
+          <div className="field">
+            <span>Número</span>
+            <input 
+              type="text"
+              className="input"
+              {...register('number')}
+            />
+          </div>
+
+          <div className="field">
+            <span>Bairro</span>
+            <input 
+              type="text"
+              className="input"
+              {...register('neighborhood')}
+            />
+          </div>
+
+          <div className="field">
+            <span>Cidade</span>
+            <input 
+              type="text"
+              className="input"
+              {...register('city')}
+            />
+          </div>
+
+          <div className="field">
+            <span>Estado</span>
+            <input 
+              type="text"
+              className="input"
+              {...register('state')}
+            />
+          </div>
+          
+        </form>
+      </main>
+
+      <Footer/>
     </div>
   );
 }
