@@ -9,55 +9,54 @@ import Header from "./components/header";
 import Footer from "./components/footer"
 
 function App() {
-  const{register, setValue, setFocus} = useForm();
+  const { register, setValue, setFocus } = useForm();
 
   function checkCep(e) {
-    const cep = e.target.value.replace(/\D/g,'');
+    const cep = e.target.value.replace(/\D/g, '');
 
-    if (cep.lenght !== 8)
-      return
-    fetch('https://viacep.com.br/ws/01001000/json/')
-    .then((response) =>response.json())
-    .then((data) => {
-      setValue('address',data.logradouro);
-      setValue('neighborhood',data.bairro);
-      setValue('city', data.localidade);
-      setValue('state', data.uf);
-      if (data.logradouro){
-        setFocus('number')
-      } else{
-        setFocus('address')
-      }
+    if(cep.length !== 8)
+      return;
 
-    })
-  
+    fetch(`https://viacep.com.br/ws/${cep}/json/`)
+      .then((response) => response.json())
+      .then((data) => {
+        setValue('address', data.logradouro);
+        setValue('neighborhood', data.bairro);
+        setValue('city', data.localidade);
+        setValue('state', data.uf);
+        if (data.logradouro) {
+          setFocus('number');
+        } else {
+          setFocus('address');
+        }
+      });
   }
-  return (
-    <div className="container">
-      <Header/>
 
-      <main className="main">
-        <form className="form">
-          <div className="icon">
-            <img src={Icon} alt="Icon" width="30%"/>
+  return (
+    <div className='container'>
+      <Header />
+
+      <main className='main'>
+        <form className='form'>
+          <div className='icon'>
+            <img src={Icon} alt="Icon" width="20%" />
           </div>
 
           <div className="field">
             <span>CEP</span>
-            <input 
-              maxLength={8}
+            <input
+            maxLength={8}
               type="text"
               placeholder="Digite o CEP"
               className="input"
               {...register('cep')}
               onBlur={checkCep}
-
             />
           </div>
 
           <div className="field">
             <span>Rua</span>
-            <input 
+            <input
               type="text"
               className="input"
               {...register('address')}
@@ -66,7 +65,7 @@ function App() {
 
           <div className="field">
             <span>Número</span>
-            <input 
+            <input
               type="text"
               className="input"
               {...register('number')}
@@ -75,7 +74,7 @@ function App() {
 
           <div className="field">
             <span>Bairro</span>
-            <input 
+            <input
               type="text"
               className="input"
               {...register('neighborhood')}
@@ -84,26 +83,28 @@ function App() {
 
           <div className="field">
             <span>Cidade</span>
-            <input 
+            <input
+            readOnly
               type="text"
               className="input"
               {...register('city')}
             />
           </div>
 
-          <div className="field">
+          <div className="field" style={{ marginBottom: '0px' }}>
             <span>Estado</span>
-            <input 
+            <input
+              readOnly
               type="text"
               className="input"
               {...register('state')}
             />
           </div>
-          
         </form>
       </main>
 
-      <Footer/>
+      <Footer />
+
     </div>
   );
 }
